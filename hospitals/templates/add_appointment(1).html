@@ -1,0 +1,45 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+{% if error == "no" %}<script>alert('Appointment booked successfully!'); window.location=('{% url "view_appointment" %}');</script>{% endif %}
+{% if error == "yes" %}<script>alert('Something went wrong. Please try again.');</script>{% endif %}
+<div class="mb-4">
+  <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#0a1628;margin:0;">New Appointment</h1>
+  <p style="color:#64748b;font-size:0.88rem;margin:0.25rem 0 0;">Schedule a new appointment</p>
+</div>
+<div class="page-card" style="max-width:560px;">
+  <div class="page-card-header">
+    <span class="page-card-title"><i class="fas fa-calendar-plus mr-2" style="color:#f59e0b;"></i> Appointment Details</span>
+  </div>
+  <div class="page-card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Doctor</label>
+        <select name="doctor" class="form-control" required>
+          <option value="">Select doctor</option>
+          {% for d in doc %}<option>{{d.name}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Patient</label>
+        <select name="patient" class="form-control" required>
+          <option value="">Select patient</option>
+          {% for p in pat %}<option>{{p.name}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" name="date1" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" name="time1" class="form-control" required>
+      </div>
+      <hr style="border-color:#e2e8f0;">
+      <button type="submit" class="btn-submit">Book Appointment</button>
+      <a href="{% url 'view_appointment' %}" style="margin-left:1rem;color:#64748b;font-size:0.88rem;">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock content %}

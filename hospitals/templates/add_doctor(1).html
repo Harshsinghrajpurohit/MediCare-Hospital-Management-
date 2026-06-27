@@ -1,0 +1,35 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+{% if error == "no" %}<script>alert('Doctor added successfully!'); window.location=('{% url "view_doctor" %}');</script>{% endif %}
+{% if error == "yes" %}<script>alert('Something went wrong. Please try again.');</script>{% endif %}
+<div class="mb-4">
+  <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#0a1628;margin:0;">Add Doctor</h1>
+  <p style="color:#64748b;font-size:0.88rem;margin:0.25rem 0 0;">Register a new doctor to the system</p>
+</div>
+<div class="page-card" style="max-width:560px;">
+  <div class="page-card-header">
+    <span class="page-card-title"><i class="fas fa-user-doctor mr-2" style="color:#0d9488;"></i> Doctor Information</span>
+  </div>
+  <div class="page-card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Doctor Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Full name of the doctor" required>
+      </div>
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input type="text" name="mobile" class="form-control" placeholder="10-digit mobile number" required>
+      </div>
+      <div class="form-group">
+        <label>Specialization</label>
+        <input type="text" name="special" class="form-control" placeholder="e.g. Cardiology, Neurology" required>
+      </div>
+      <hr style="border-color:#e2e8f0;">
+      <button type="submit" class="btn-submit">Save Doctor</button>
+      <a href="{% url 'view_doctor' %}" style="margin-left:1rem;color:#64748b;font-size:0.88rem;">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock content %}

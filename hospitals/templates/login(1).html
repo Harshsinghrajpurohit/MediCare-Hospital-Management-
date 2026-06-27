@@ -1,0 +1,61 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+{% if error == "no" %}
+<script>alert('Logged In Successfully'); window.location=('{% url "admin_home" %}');</script>
+{% endif %}
+{% if error == "yes" %}
+<script>alert('Invalid credentials, please try again.');</script>
+{% endif %}
+<style>
+  .login-page { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0a1628 0%, #0f2a2a 100%); padding: 2rem; }
+  .login-card { background: #fff; border-radius: 24px; padding: 2.75rem; width: 100%; max-width: 420px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); }
+  .login-logo { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
+  .login-logo-icon { width: 44px; height: 44px; background: #0d9488; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; }
+  .login-logo-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: #0a1628; }
+  .login-logo-sub { font-size: 0.7rem; color: #94a3b8; display: block; }
+  .login-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; color: #0a1628; margin-bottom: 0.25rem; }
+  .login-sub { color: #64748b; font-size: 0.88rem; margin-bottom: 1.75rem; }
+  .field-label { font-size: 0.82rem; font-weight: 600; color: #475569; margin-bottom: 0.4rem; display: block; }
+  .field-wrap { position: relative; margin-bottom: 1.1rem; }
+  .field-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.9rem; }
+  .field-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0.7rem 1rem 0.7rem 2.75rem; font-size: 0.92rem; color: #0a1628; transition: border-color 0.15s; outline: none; font-family: 'DM Sans', sans-serif; }
+  .field-input:focus { border-color: #0d9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.1); }
+  .btn-login { width: 100%; background: #0d9488; color: #fff; border: none; border-radius: 12px; padding: 0.85rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; transition: background 0.15s; font-family: 'DM Sans', sans-serif; }
+  .btn-login:hover { background: #14b8a6; }
+  .login-footer { text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: #94a3b8; }
+</style>
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon"><i class="fas fa-heartbeat"></i></div>
+      <div>
+        <div class="login-logo-name">MediCare</div>
+        <span class="login-logo-sub">Hospital Management</span>
+      </div>
+    </div>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Enter your credentials to access the dashboard</div>
+    <form method="post">
+      {% csrf_token %}
+      <div>
+        <label class="field-label">Username</label>
+        <div class="field-wrap">
+          <i class="fas fa-user field-icon"></i>
+          <input type="text" name="uname" class="field-input" placeholder="Enter username" required>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">Password</label>
+        <div class="field-wrap">
+          <i class="fas fa-lock field-icon"></i>
+          <input type="password" name="pwd" class="field-input" placeholder="Enter password" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-login"><i class="fas fa-sign-in-alt mr-2"></i> Sign In</button>
+    </form>
+    <div class="login-footer">Secure admin access only. Unauthorized login is prohibited.</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+{% if error == "no" %}<script>alert('Your message has been sent successfully!'); window.location=('{% url "contact" %}');</script>{% endif %}
+{% if error == "yes" %}<script>alert('Something went wrong. Please try again.');</script>{% endif %}
+<style>
+  :root { --navy:#0a1628; --teal:#0d9488; --teal-light:#14b8a6; --cream:#f8f7f4; }
+  .contact-hero { background: linear-gradient(135deg, var(--navy) 0%, #0f2a2a 100%); padding: 4rem 0 3rem; color: #fff; text-align: center; }
+  .contact-hero h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,5vw,3rem); letter-spacing:-1px; margin-bottom:0.75rem; }
+  .contact-hero p { color:rgba(255,255,255,0.6); font-size:1rem; }
+  .contact-section { padding: 4rem 0; background: var(--cream); }
+  .info-block { display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;background:#fff;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:1rem; }
+  .info-icon { width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0; }
+  .icon-teal { background:rgba(13,148,136,0.1);color:var(--teal); }
+  .icon-coral { background:rgba(239,68,68,0.1);color:#ef4444; }
+  .info-block h5 { font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;margin:0 0 0.25rem; }
+  .info-block p { color:#64748b;font-size:0.85rem;margin:0;line-height:1.5; }
+  .form-card { background:#fff;border-radius:20px;padding:2rem;border:1px solid #e2e8f0; }
+  .form-card h3 { font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:1.5rem; }
+  .field-label { font-size:0.82rem;font-weight:600;color:#475569;margin-bottom:0.4rem;display:block; }
+  .field-input { width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:0.65rem 1rem;font-size:0.9rem;color:#0a1628;outline:none;transition:border-color 0.15s;font-family:'DM Sans',sans-serif; }
+  .field-input:focus { border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.1); }
+  .btn-send { background:var(--teal);color:#fff;border:none;border-radius:10px;padding:0.75rem 2rem;font-weight:600;font-size:0.95rem;cursor:pointer;transition:background 0.15s;font-family:'DM Sans',sans-serif; }
+  .btn-send:hover { background:var(--teal-light); }
+  .btn-clear { background:transparent;color:#64748b;border:1.5px solid #e2e8f0;border-radius:10px;padding:0.75rem 1.5rem;font-weight:500;font-size:0.95rem;cursor:pointer;font-family:'DM Sans',sans-serif; }
+</style>
+
+<div class="contact-hero">
+  <div class="container">
+    <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#14b8a6;margin-bottom:0.75rem;">Get in Touch</div>
+    <h1>Contact <span style="color:#14b8a6;">Us</span></h1>
+    <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+  </div>
+</div>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h4 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:1.25rem;">Reach Us At</h4>
+        <div class="info-block">
+          <div class="info-icon icon-teal"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h5>Find Us</h5>
+            <p>232 Sweet Homes, 1st Block<br>Rajajinagar, Bengaluru</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon icon-coral"><i class="fas fa-phone-volume"></i></div>
+          <div>
+            <h5>Call Us</h5>
+            <p>Rama<br>+91 9900440749<br>Bengaluru</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon icon-teal"><i class="fas fa-clock"></i></div>
+          <div>
+            <h5>Hours</h5>
+            <p>Emergency: 24/7<br>OPD: Mon–Sat, 9AM–6PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="form-card">
+          <h3>Send Us a Message</h3>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="field-label">Full Name</label>
+                <input type="text" name="name" class="field-input" placeholder="Your full name" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="field-label">Contact Number</label>
+                <input type="text" name="contact" class="field-input" placeholder="Phone number" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="field-label">Email Address</label>
+                <input type="email" name="email" class="field-input" placeholder="your@email.com" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="field-label">Subject</label>
+                <input type="text" name="subject" class="field-input" placeholder="How can we help?" required>
+              </div>
+              <div class="col-12 mb-4">
+                <label class="field-label">Message</label>
+                <textarea name="message" class="field-input" rows="4" placeholder="Write your message here..."></textarea>
+              </div>
+              <div class="col-12" style="display:flex;gap:1rem;">
+                <button type="submit" class="btn-send"><i class="fas fa-paper-plane mr-2"></i>Send Message</button>
+                <button type="reset" class="btn-clear">Clear</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

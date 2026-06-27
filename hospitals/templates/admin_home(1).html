@@ -1,0 +1,91 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+  .stat-card {
+    background: #fff; border-radius: 16px; padding: 1.5rem;
+    border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 1.25rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { box-shadow: 0 8px 24px rgba(10,22,40,0.1); transform: translateY(-2px); }
+  .stat-icon {
+    width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+  }
+  .stat-icon.teal { background: rgba(13,148,136,0.1); color: #0d9488; }
+  .stat-icon.blue { background: rgba(59,130,246,0.1); color: #3b82f6; }
+  .stat-icon.amber { background: rgba(245,158,11,0.1); color: #f59e0b; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: #0a1628; line-height: 1; }
+  .stat-label { color: #64748b; font-size: 0.82rem; margin-top: 0.2rem; font-weight: 500; }
+  .stat-link { font-size: 0.78rem; color: #0d9488; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.4rem; }
+  .stat-link:hover { text-decoration: underline; }
+
+  .quick-actions { background: #fff; border-radius: 16px; padding: 1.5rem; border: 1px solid #e2e8f0; }
+  .qa-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: #0a1628; margin-bottom: 1rem; }
+  .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .qa-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1rem; border-radius: 12px; border: 1.5px solid #e2e8f0;
+    text-decoration: none; color: #0a1628; transition: all 0.2s; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 600; text-align: center;
+  }
+  .qa-btn i { font-size: 1.2rem; }
+  .qa-btn:hover { border-color: #0d9488; background: rgba(13,148,136,0.05); color: #0d9488; text-decoration: none; }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2a2a 100%);
+    border-radius: 16px; padding: 1.75rem 2rem; color: #fff; margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .welcome-banner h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; margin: 0 0 0.25rem; }
+  .welcome-banner p { color: rgba(255,255,255,0.55); font-size: 0.88rem; margin: 0; }
+  .welcome-icon { font-size: 3rem; opacity: 0.2; }
+</style>
+
+<div class="welcome-banner">
+  <div>
+    <h2>Welcome back, Admin 👋</h2>
+    <p>Here's what's happening in the hospital today.</p>
+  </div>
+  <div class="welcome-icon"><i class="fas fa-hospital"></i></div>
+</div>
+
+<div class="stat-cards">
+  <div class="stat-card">
+    <div class="stat-icon teal"><i class="fas fa-user-doctor"></i></div>
+    <div>
+      <div class="stat-num">{{dc}}</div>
+      <div class="stat-label">Total Doctors</div>
+      <a href="{% url 'view_doctor' %}" class="stat-link">View all <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+    <div>
+      <div class="stat-num">{{pc}}</div>
+      <div class="stat-label">Total Patients</div>
+      <a href="{% url 'view_patient' %}" class="stat-link">View all <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon amber"><i class="fas fa-calendar-check"></i></div>
+    <div>
+      <div class="stat-num">{{ac}}</div>
+      <div class="stat-label">Total Appointments</div>
+      <a href="{% url 'view_appointment' %}" class="stat-link">View all <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="quick-actions">
+  <div class="qa-title">Quick Actions</div>
+  <div class="qa-grid">
+    <a href="{% url 'add_doctor' %}" class="qa-btn"><i class="fas fa-user-doctor"></i> Add Doctor</a>
+    <a href="{% url 'add_patient' %}" class="qa-btn"><i class="fas fa-user-plus"></i> Add Patient</a>
+    <a href="{% url 'add_appointment' %}" class="qa-btn"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+    <a href="{% url 'view_doctor' %}" class="qa-btn"><i class="fas fa-list"></i> View Doctors</a>
+    <a href="{% url 'view_patient' %}" class="qa-btn"><i class="fas fa-list"></i> View Patients</a>
+    <a href="{% url 'unread_queries' %}" class="qa-btn"><i class="fas fa-envelope"></i> Queries</a>
+  </div>
+</div>
+{% endblock content %}

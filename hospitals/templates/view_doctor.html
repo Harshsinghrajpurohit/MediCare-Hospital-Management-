@@ -1,0 +1,46 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#0a1628;margin:0;">Doctors</h1>
+    <p style="color:#64748b;font-size:0.88rem;margin:0.25rem 0 0;">Manage all registered doctors</p>
+  </div>
+  <a href="{% url 'add_doctor' %}" class="btn-teal"><i class="fas fa-plus"></i> Add Doctor</a>
+</div>
+<div class="page-card">
+  <div class="page-card-header">
+    <span class="page-card-title"><i class="fas fa-user-doctor mr-2" style="color:#0d9488;"></i> Doctor Directory</span>
+    <span style="font-size:0.8rem;color:#94a3b8;">{{ doc|length }} records</span>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Doctor Name</th>
+          <th>Contact</th>
+          <th>Specialization</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in doc %}
+        <tr>
+          <td><span style="font-family:'Syne',sans-serif;font-weight:700;color:#0d9488;">#{{i.id}}</span></td>
+          <td><strong>{{i.name}}</strong></td>
+          <td>{{i.mobile}}</td>
+          <td><span style="background:rgba(13,148,136,0.1);color:#0d9488;padding:0.2rem 0.6rem;border-radius:6px;font-size:0.8rem;font-weight:600;">{{i.special}}</span></td>
+          <td style="display:flex;gap:0.5rem;align-items:center;">
+            <a href="{% url 'edit_doctor' i.id %}" class="btn-edit-sm"><i class="fas fa-pen"></i> Edit</a>
+            <a href="{% url 'delete_doctor' i.id %}" onclick="return confirm('Delete this doctor record?')" class="btn-danger-sm"><i class="fas fa-trash"></i> Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:2rem;">No doctors found. <a href="{% url 'add_doctor' %}">Add one now.</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,37 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h1 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:#0a1628;margin:0;">Appointments</h1>
+    <p style="color:#64748b;font-size:0.88rem;margin:0.25rem 0 0;">All scheduled appointments</p>
+  </div>
+  <a href="{% url 'add_appointment' %}" class="btn-teal"><i class="fas fa-plus"></i> New Appointment</a>
+</div>
+<div class="page-card">
+  <div class="page-card-header">
+    <span class="page-card-title"><i class="fas fa-calendar-check mr-2" style="color:#f59e0b;"></i> Appointment Schedule</span>
+    <span style="font-size:0.8rem;color:#94a3b8;">{{ appointment|length }} records</span>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead>
+        <tr><th>Doctor</th><th>Patient</th><th>Date</th><th>Time</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for i in appointment %}
+        <tr>
+          <td><strong>{{i.doctor}}</strong></td>
+          <td>{{i.patient}}</td>
+          <td><span style="background:rgba(245,158,11,0.1);color:#d97706;padding:0.2rem 0.6rem;border-radius:6px;font-size:0.8rem;font-weight:600;">{{i.date1}}</span></td>
+          <td>{{i.time1}}</td>
+          <td><a href="{% url 'delete_appointment' i.id %}" onclick="return confirm('Cancel this appointment?')" class="btn-danger-sm"><i class="fas fa-trash"></i> Cancel</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:2rem;">No appointments scheduled. <a href="{% url 'add_appointment' %}">Book one now.</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}
