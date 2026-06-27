@@ -44,9 +44,7 @@ python manage.py runserver
 
 Visit http://127.0.0.1:8000 (admin at /login).
 
-Future Scope
-
-
+****Future Scope****
 Patient/doctor self-login (not just admin)
 Online appointment booking
 Email/SMS reminders
